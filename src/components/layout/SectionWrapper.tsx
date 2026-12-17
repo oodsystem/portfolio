@@ -25,23 +25,23 @@ export default function SectionWrapper({
     <section
       id={id}
       ref={ref}
-      className={cn('py-24 px-4 sm:px-6 lg:px-8', className)}
+      className={cn('py-20 sm:py-24 px-4 sm:px-6 lg:px-8', className)}
     >
       <div className="max-w-6xl mx-auto">
         {(title || subtitle) && (
           <div
             className={cn(
-              'mb-16 transition-all duration-700',
+              'mb-14 transition-all duration-700',
               isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
             )}
           >
             {subtitle && (
-              <p className="text-accent font-mono text-sm mb-3 tracking-wider uppercase">
+              <p className="text-accent font-mono text-sm mb-3 tracking-wider uppercase font-semibold">
                 {subtitle}
               </p>
             )}
             {title && (
-              <h2 className="text-3xl sm:text-4xl font-bold text-slate-100">
+              <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 font-display">
                 {title}
               </h2>
             )}

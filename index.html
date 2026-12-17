@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saiyed Mubasshir Mahmood</title>
+  <meta name="description" content="Portfolio of Saiyed Mubasshir Mahmood — Computer Science & Engineering Graduate">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+
+
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #f6f7f9; --surface: #ffffff; --ink: #0b1526;
+      --accent: #1b3a5c; --accent-light: #2f62a3;
+      --gold: #a87a0a; --gold-light: #e2bd62; --teal: #1a6b6b;
+      --text: #141a2b; --text-dim: #515a6e; --text-faint: #7d8597;
+      --border: rgba(27,58,92,.10); --border-hover: rgba(27,58,92,.24);
+      --shadow-sm: 0 2px 10px rgba(16,35,62,.05);
+      --shadow-lg: 0 24px 60px -18px rgba(16,35,62,.22);
+      --gradient-primary: linear-gradient(135deg,#132b47 0%,#2f62a3 100%);
+      --gradient-gold: linear-gradient(135deg,#96690a 0%,#d4a843 50%,#96690a 100%);
+      --font-display: 'Syne', sans-serif; --font-body: 'DM Mono', monospace;
+      --ease: cubic-bezier(.16,1,.3,1);
+    }
+    html { scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: var(--accent) var(--bg); }
+    body { font-family: var(--font-body); background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    ::selection { background: var(--accent); color: #fff; }
+    a { color: var(--accent); text-decoration: none; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    img { max-width: 100%; display: block; }
+    ul { list-style: none; }
+    section[id] { scroll-margin-top: 64px; }
+
+    .scroll-progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; transform: scaleX(0); transform-origin: left; background: linear-gradient(90deg,var(--accent-light),var(--gold-light),var(--teal)); z-index: 1001; }
+
+    /* Navigation */
+    .top-nav { position: fixed; inset: 0 0 auto 0; z-index: 1000; background: rgba(246,247,249,.6); backdrop-filter: blur(18px) saturate(1.5); -webkit-backdrop-filter: blur(18px) saturate(1.5); border-bottom: 1px solid transparent; transition: background .4s, border-color .4s, box-shadow .4s; }
+    .top-nav.scrolled { background: rgba(255,255,255,.9); border-color: var(--border); box-shadow: 0 8px 30px -18px rgba(16,35,62,.3); }
+    .top-nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 clamp(1.25rem,4vw,3rem); display: flex; align-items: center; justify-content: space-between; gap: .75rem; height: 64px; }
+    .nav-brand { font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; background: var(--gradient-primary); -webkit-background-clip: text; background-clip: text; color: transparent; margin-right: auto; }
+    .nav-links { display: flex; gap: .1rem; }
+    .nav-links a { font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; padding: .5rem .7rem; color: var(--text-dim); position: relative; transition: color .3s; }
+    .nav-links a::after { content: ''; position: absolute; left: .7rem; right: .7rem; bottom: .15rem; height: 2px; background: var(--gradient-gold); transform: scaleX(0); transition: transform .4s var(--ease); }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+    .nav-cv-btn { font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; padding: .55rem 1.15rem; border-radius: 100px; display: inline-flex; align-items: center; gap: .4rem; background: var(--gradient-primary); color: #fff; box-shadow: 0 6px 16px -6px rgba(27,58,92,.6); transition: transform .35s var(--ease), box-shadow .35s; }
+    .nav-cv-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -8px rgba(27,58,92,.6); }
+    .nav-cv-btn svg { width: 14px; height: 14px; }
+    .nav-social { display: flex; gap: .2rem; }
+    .nav-social a { color: var(--text-faint); display: flex; position: relative; padding: .45rem; border-radius: 8px; transition: color .3s, background .3s, transform .3s var(--ease); }
+    .nav-social a:hover { color: var(--accent); background: rgba(27,58,92,.07); transform: translateY(-2px); }
+    .nav-social svg { width: 17px; height: 17px; }
+    .tooltip { position: absolute; top: calc(100% + 10px); right: 0; background: var(--ink); color: #fff; font-size: .58rem; letter-spacing: .14em; text-transform: uppercase; padding: .35rem .7rem; border-radius: 6px; white-space: nowrap; opacity: 0; pointer-events: none; translate: 0 5px; transition: opacity .3s, translate .3s; }
+    .nav-social a:hover .tooltip { opacity: 1; translate: 0 0; }
+    .nav-toggle { display: none; background: none; border: 0; cursor: pointer; padding: .5rem; }
+    .nav-toggle span { display: block; width: 22px; height: 2px; background: var(--accent); margin: 5px 0; border-radius: 2px; transition: transform .3s, opacity .3s; }
+    .nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-toggle.open span:nth-child(2) { opacity: 0; }
+    .nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Layout and headings */
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 clamp(1.25rem,5vw,3rem); position: relative; }
+    section { padding: clamp(4.5rem,10vh,7.5rem) 0; position: relative; }
+    #experience, #skills, #awards { background: linear-gradient(180deg,#fff,#fbfbfd); border-block: 1px solid var(--border); }
+    .section-label { font-size: .68rem; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); margin-bottom: .75rem; display: flex; align-items: center; gap: 1rem; }
+    .section-label::after { content: ''; width: 90px; height: 1px; background: linear-gradient(90deg,var(--gold),transparent); transform-origin: left; transition: transform 1.1s .2s var(--ease); }
+    .section-title { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.8rem,3.8vw,3rem); line-height: 1.15; margin-bottom: 2.75rem; letter-spacing: -.02em; }
+    .accent, .gold { background: var(--gradient-primary); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .gold { background: var(--gradient-gold); -webkit-background-clip: text; background-clip: text; }
+
+    /* Hero */
+    .hero { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; padding: 100px 0 110px; isolation: isolate; }
+    .hero::before { content: ''; position: absolute; inset: 0; z-index: -2; background-image: linear-gradient(rgba(27,58,92,.055) 1px,transparent 1px), linear-gradient(90deg,rgba(27,58,92,.055) 1px,transparent 1px); background-size: 56px 56px; -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%,#000,transparent); mask-image: radial-gradient(ellipse 80% 70% at 50% 40%,#000,transparent); }
+    .aurora { position: absolute; z-index: -1; border-radius: 50%; filter: blur(80px); pointer-events: none; animation: drift 16s ease-in-out infinite alternate; }
+    .aurora.a { width: 480px; height: 480px; background: rgba(47,98,163,.17); top: -120px; right: -80px; }
+    .aurora.b { width: 380px; height: 380px; background: rgba(212,168,67,.16); bottom: -100px; left: -80px; animation-delay: -8s; }
+    @keyframes drift { to { transform: translate(-70px,60px) scale(1.15); } }
+    .hero-grid { display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 2.5rem; align-items: center; }
+    .hero-name { font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem,4.8vw,4.4rem); line-height: 1.14; letter-spacing: -.02em; margin-bottom: 1.4rem; }
+    .name-line { display: block; white-space: nowrap; }
+    .char { display: inline-block; animation: charIn .9s var(--ease) both; animation-delay: calc(var(--i) * 30ms); }
+
+    @keyframes charIn { from { opacity: 0; transform: translateY(.6em) rotate(6deg); filter: blur(10px); } }
+    .hero-role, .hero-degree, .hero-links { animation: rise .9s var(--ease) both; }
+    .hero-role { font-family: var(--font-display); font-weight: 600; font-size: clamp(1rem,1.8vw,1.3rem); background: var(--gradient-gold); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; margin-bottom: .8rem; animation: rise .9s .55s var(--ease) both, shine 6s linear infinite; }
+    @keyframes shine { to { background-position: 200% center; } }
+    .hero-degree { font-size: .82rem; color: var(--text-dim); margin-bottom: 0; line-height: 1.8; animation-delay: .65s; }
+    .hero-links { display: flex; flex-wrap: wrap; gap: .45rem; animation-delay: .75s; }
+    .hero-links a { font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; padding: .65rem .8rem; border: 1px solid var(--border); border-radius: 100px; color: var(--text-dim); background: rgba(255,255,255,.8); display: flex; align-items: center; gap: .5rem; transition: transform .35s var(--ease), box-shadow .35s, border-color .3s, color .3s; }
+    .hero-links a:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+    .hero-links svg { width: 16px; height: 16px; }
+    .hero-links a.cv-view { background: var(--gradient-primary); color: #fff; border-color: transparent; position: relative; overflow: hidden; }
+    .cv-view::after, .cv-download-btn::after { content: ''; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; background: linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent); animation: sweep 3.5s ease-in-out infinite; }
+    @keyframes sweep { 0%,55% { left: -60%; } 100% { left: 130%; } }
+    @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+
+    .hero-photo-wrap { position: relative; width: 270px; height: 270px; justify-self: center; display: grid; place-items: center; animation: pop 1.2s .25s var(--ease) both; translate: var(--px,0px) var(--py,0px); transition: translate .5s var(--ease); }
+    @keyframes pop { from { opacity: 0; transform: scale(.8); } }
+    .hero-photo-wrap > * { grid-area: 1 / 1; }
+    .video-glow { width: 290px; height: 290px; border-radius: 50%; background: radial-gradient(circle,rgba(47,98,163,.14),transparent 68%); animation: pulse 4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.1); opacity: .5; } }
+    .photo-ring { width: 232px; height: 232px; border-radius: 50%; background: conic-gradient(var(--accent),var(--gold-light),transparent 45%,var(--teal),transparent 80%,var(--accent)); -webkit-mask: radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px)); mask: radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px)); animation: spin 10s linear infinite; }
+    .orbit { width: 258px; height: 258px; border-radius: 50%; position: relative; animation: spin 18s linear infinite; }
+    .orbit::before, .orbit::after { content: ''; position: absolute; width: 9px; height: 9px; border-radius: 50%; left: calc(50% - 4px); }
+    .orbit::before { top: -4px; background: var(--gold-light); box-shadow: 0 0 14px var(--gold-light); }
+    .orbit::after { bottom: -4px; background: var(--accent-light); box-shadow: 0 0 14px var(--accent-light); }
+    .hero-photo-wrap::after { content: ''; position: absolute; inset: 6px; border-radius: 50%; border: 1px dashed rgba(168,122,10,.35); animation: spin 40s linear infinite reverse; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .hero-photo { width: 210px; height: 210px; border-radius: 50%; overflow: hidden; border: 4px solid #fff; box-shadow: var(--shadow-lg); position: relative; z-index: 1; animation: float 6s ease-in-out infinite; }
+    @keyframes float { 50% { transform: translateY(-9px); } }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; transition: transform .8s var(--ease); }
+    .hero-photo:hover img { transform: scale(1.09); }
+    .photo-fallback { width: 100%; height: 100%; background: var(--gradient-primary); display: none; align-items: center; justify-content: center; font: 800 3rem var(--font-display); color: rgba(255,255,255,.75); }
+
+    .scroll-indicator { position: absolute; bottom: 1.5rem; left: 50%; translate: -50% 0; display: flex; flex-direction: column; align-items: center; gap: .5rem; }
+    .scroll-indicator span { font-size: .58rem; letter-spacing: .25em; text-transform: uppercase; color: var(--text-faint); }
+    .scroll-line { width: 1px; height: 40px; background: linear-gradient(var(--accent),transparent); animation: drop 2s var(--ease) infinite; }
+    @keyframes drop { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+
+    /* Cards share one hover language and a cursor spotlight */
+    .about-text, .project-card, .skill-row, .education-item, .cert-card, .lang-item, .additional-box, .timeline-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow-sm); position: relative; overflow: hidden; }
+    .spot::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(47,98,163,.09),transparent 65%); opacity: 0; transition: opacity .4s; }
+    .spot:hover::after { opacity: 1; }
+    .project-card:hover, .skill-row:hover, .education-item:hover, .cert-card:hover, .lang-item:hover, .timeline-item:hover .timeline-card { border-color: var(--border-hover); box-shadow: var(--shadow-lg); }
+    .project-card:hover, .cert-card:hover, .lang-item:hover { transform: translateY(-6px); }
+    .education-item:hover, .timeline-item:hover .timeline-card { transform: translateY(-3px); }
+    .skill-row:hover { transform: translateX(6px); }
+
+    .about-text { font-size: clamp(.9rem,1.2vw,1.02rem); color: var(--text-dim); line-height: 2; padding: clamp(1.5rem,4vw,3rem); }
+    .about-text::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 4px; background: linear-gradient(var(--accent),var(--gold-light)); }
+    .about-text strong { color: var(--text); font-weight: 500; }
+    .highlight { color: var(--accent); font-weight: 500; background: linear-gradient(transparent 68%,rgba(212,168,67,.28) 0); }
+
+    /* Timeline */
+    .timeline { position: relative; padding-left: 2.75rem; }
+    .timeline::before, .timeline::after { content: ''; position: absolute; left: 8px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+    .timeline::after { background: linear-gradient(var(--accent),var(--gold-light),var(--teal)); transform-origin: top; transform: scaleY(var(--line,0)); }
+    .timeline-item { position: relative; padding-bottom: 1.75rem; }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-card { padding: 1.6rem 1.9rem; transition: transform .4s var(--ease), box-shadow .4s, border-color .3s; }
+    .timeline-dot { position: absolute; left: -2.75rem; top: 1.8rem; width: 18px; height: 18px; border-radius: 50%; border: 3px solid var(--accent); background: #fff; z-index: 1; transition: background .3s, box-shadow .4s; }
+    .timeline-item.in .timeline-dot { background: var(--accent); box-shadow: 0 0 0 6px rgba(47,98,163,.14); }
+    .timeline-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: .6rem; }
+    .timeline-title, .education-degree { font-family: var(--font-display); font-weight: 700; font-size: 1.12rem; line-height: 1.35; }
+    .timeline-org { font-size: .8rem; color: var(--accent); margin-top: .2rem; }
+    .timeline-org a { border-bottom: 1px solid var(--border-hover); }
+    .timeline-date { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); white-space: nowrap; background: rgba(184,134,11,.08); border: 1px solid rgba(184,134,11,.2); padding: .3rem .85rem; border-radius: 100px; }
+    .timeline-bullets { margin-top: .9rem; }
+    .timeline-bullets li, .project-desc li { color: var(--text-dim); position: relative; padding-left: 1.1rem; margin-bottom: .35rem; }
+    .timeline-bullets li { font-size: .8rem; }
+    .timeline-bullets li::before, .project-desc li::before { content: ''; position: absolute; left: 0; top: .65em; width: 5px; height: 5px; border-radius: 50%; background: var(--gold-light); }
+    .timeline-links { margin-top: 1rem; display: flex; gap: .6rem; flex-wrap: wrap; }
+    .timeline-links a, .cert-link { font-size: .65rem; letter-spacing: .12em; text-transform: uppercase; border: 1px solid var(--border-hover); border-radius: 100px; padding: .35rem .9rem; transition: background .3s, color .3s; position: relative; z-index: 1; }
+    .timeline-links a:hover, .cert-link:hover { background: var(--accent); color: #fff; }
+
+    /* Projects */
+    .projects-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.3rem; }
+    .project-card { padding: 1.75rem 1.8rem; }
+    .project-card::before, .cert-card::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--gradient-primary); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease); }
+    .cert-card::before { background: var(--gradient-gold); }
+    .project-card:hover::before, .cert-card:hover::before { transform: scaleX(1); }
+    .project-year, .cert-year { font-size: .62rem; letter-spacing: .2em; color: var(--gold); margin-bottom: .5rem; }
+    .project-name { font-family: var(--font-display); font-weight: 700; font-size: 1.07rem; line-height: 1.35; }
+    .project-name a { color: var(--text); position: relative; z-index: 1; transition: color .3s; }
+    .project-name a::after { content: ' \2197'; color: var(--gold); display: inline-block; white-space: pre; transition: transform .3s var(--ease); }
+    .project-card:hover .project-name a { color: var(--accent-light); }
+    .project-card:hover .project-name a::after { transform: translate(3px,-3px); }
+    .project-tags { display: flex; flex-wrap: wrap; gap: .35rem; margin: .8rem 0; }
+    .project-tag { font-size: .58rem; padding: .18rem .6rem; border-radius: 100px; background: rgba(27,58,92,.05); color: var(--accent); border: 1px solid var(--border); transition: background .3s, color .3s; }
+    .project-tag:hover { background: var(--accent); color: #fff; }
+    .project-desc li { font-size: .73rem; }
+
+    /* Skills, education, awards */
+    .skills-worded, .education-list { display: flex; flex-direction: column; gap: .85rem; }
+    .skill-row { display: flex; align-items: baseline; gap: 1.25rem; padding: 1.05rem 1.6rem; }
+    .skill-row-label { font-family: var(--font-display); font-weight: 700; font-size: .82rem; color: var(--accent); width: 210px; flex-shrink: 0; }
+    .skill-row-items { font-size: .78rem; color: var(--text-dim); }
+    .education-item { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding: 1.6rem 2rem; }
+    .education-school { font-size: .8rem; color: var(--text-dim); margin-top: .3rem; }
+    .education-meta { font: 800 1.6rem var(--font-display); color: var(--gold); opacity: .8; }
+    .cert-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(260px,1fr)); gap: 1.2rem; }
+    .cert-card { padding: 1.5rem; display: flex; flex-direction: column; align-items: flex-start; }
+    .cert-name { font-family: var(--font-display); font-weight: 600; font-size: .92rem; line-height: 1.45; margin-bottom: .3rem; }
+    .cert-org { font-size: .72rem; color: var(--text-faint); margin-bottom: 1rem; }
+    .cert-link { margin-top: auto; }
+    .languages-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.2rem; margin-top: 1.5rem; }
+    .lang-item { text-align: center; padding: 1.8rem 1.2rem; }
+    .lang-name { font: 700 1.15rem var(--font-display); margin-bottom: .4rem; }
+    .lang-level { font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; color: var(--text-dim); }
+    .lang-bar { height: 5px; border-radius: 3px; background: #eceef3; margin-top: 1.1rem; overflow: hidden; }
+    .lang-bar-fill { height: 100%; border-radius: 3px; background: var(--gradient-gold); width: var(--w); transition: width 1.6s .3s var(--ease); }
+    .additional-box { padding: 2rem 2.5rem; border-left: 4px solid var(--gold-light); }
+    .additional-box p { font-size: .83rem; color: var(--text-dim); line-height: 2; }
+
+    /* Contact */
+    .contact-section { text-align: center; background: radial-gradient(ellipse at 20% 0%,#1d436e,transparent 60%), radial-gradient(ellipse at 85% 100%,rgba(168,122,10,.28),transparent 55%), var(--ink); color: #fff; padding: clamp(4.5rem,9vh,7rem) 0; min-height: calc(100svh - 64px); display: flex; flex-direction: column; justify-content: center; }
+    .contact-section .section-label { justify-content: center; color: var(--gold-light); }
+    .contact-heading { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.8rem,4vw,3.2rem); line-height: 1.18; margin-bottom: 1.25rem; letter-spacing: -.02em; }
+    .contact-heading .accent { background: linear-gradient(120deg,#8db8f0,var(--gold-light)); -webkit-background-clip: text; background-clip: text; }
+    .contact-sub { font-size: .9rem; color: #b9c4d8; max-width: 540px; margin: 0 auto 2.25rem; }
+
+    .contact-links { display: flex; justify-content: center; flex-wrap: wrap; gap: .6rem; }
+    #contact .container { max-width: 1240px; }
+    .contact-link { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; padding: .85rem .95rem; border: 1px solid rgba(255,255,255,.16); border-radius: 100px; color: #dbe3f1; background: rgba(255,255,255,.05); font-size: .7rem; transition: transform .35s var(--ease), background .3s, border-color .3s; overflow-wrap: anywhere; }
+    .contact-link:hover { transform: translateY(-3px); background: rgba(255,255,255,.12); border-color: var(--gold-light); }
+    .contact-link svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .contact-link.cv-download-btn { position: relative; overflow: hidden; background: linear-gradient(135deg,#f0d183,#c99a2e); color: var(--ink); border: 0; font-weight: 500; padding: .95rem 1.15rem; box-shadow: 0 12px 34px -10px rgba(226,189,98,.6); scroll-margin: 40vh; }
+    .cv-download-btn.flash { animation: flash 1s ease-out 3; }
+    @keyframes flash { from { box-shadow: 0 0 0 0 rgba(240,209,131,.9); } to { box-shadow: 0 0 0 24px rgba(240,209,131,0); } }
+
+    .footer { padding: 2rem 0; text-align: center; background: var(--ink); border-top: 1px solid rgba(255,255,255,.1); }
+    .footer p { font-size: .68rem; letter-spacing: .12em; color: #8d99b0; text-transform: uppercase; }
+
+    /* Product-style polish */
+    .top-nav-inner { transition: height .4s var(--ease); }
+    .section-title { overflow-wrap: anywhere; }
+    .js .section-title.reveal { clip-path: inset(0 100% -20% 0); transition: opacity .6s, translate .9s var(--ease), clip-path 1.2s .1s var(--ease); }
+    .js .section-title.reveal.in { clip-path: inset(0 -5% -20% 0); }
+    .magnetic { translate: var(--tx,0px) var(--ty,0px); }
+    .hero-links a.magnetic, .nav-cv-btn.magnetic, .contact-link.magnetic { transition: translate .25s ease-out, transform .35s var(--ease), box-shadow .35s, border-color .3s, color .3s, background .3s; }
+    .edge { position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none; opacity: 0; transition: opacity .4s; background: radial-gradient(220px circle at var(--mx,50%) var(--my,50%),var(--gold-light),var(--accent-light) 45%,transparent 75%); -webkit-mask: linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+    .spot:hover > .edge { opacity: 1; }
+    .to-top { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 900; width: 46px; height: 46px; border-radius: 50%; border: 0; cursor: pointer; background: var(--gradient-primary); color: #fff; font-size: 1.1rem; box-shadow: var(--shadow-lg); opacity: 0; visibility: hidden; translate: 0 16px; transition: opacity .3s, translate .4s var(--ease), visibility .3s; }
+    .to-top.show { opacity: 1; visibility: visible; translate: 0 0; }
+
+    /* Scroll reveal: only hides content when JavaScript is running */
+    .js .reveal { opacity: 0; translate: 0 36px; transition: opacity .8s var(--d,0s), translate .9s var(--ease) var(--d,0s), transform .4s var(--ease), box-shadow .4s, border-color .3s; }
+    .js .reveal.in { opacity: 1; translate: 0 0; }
+    .js .section-label.reveal::after { transform: scaleX(0); }
+    .js .section-label.reveal.in::after { transform: scaleX(1); }
+    .js .lang-item:not(.in) .lang-bar-fill { width: 0; }
+
+    @media (max-width: 1100px) {
+      .nav-links { display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; padding: .75rem 1.25rem; background: #fff; border-bottom: 1px solid var(--border); box-shadow: var(--shadow-lg); }
+      .nav-links.open { display: flex; animation: rise .4s var(--ease); }
+      .nav-links a { padding: .8rem .7rem; }
+      .nav-toggle { display: block; }
+    }
+    @media (max-width: 760px) {
+      .hero-grid { grid-template-columns: minmax(0,1fr); gap: 1.5rem; }
+      .hero-photo-wrap { order: -1; }
+    }
+    @media (max-width: 768px) {
+      .projects-grid, .languages-row, .cert-grid { grid-template-columns: minmax(0,1fr); }
+      .nav-social { display: none; }
+      .timeline { padding-left: 2rem; }
+      .timeline-dot { left: -2rem; }
+      .timeline-card { padding: 1.3rem; }
+      .skill-row { flex-direction: column; gap: .3rem; }
+      .skill-row-label { width: auto; }
+      .contact-links { flex-direction: column; align-items: center; }
+      .contact-link { width: 100%; max-width: 350px; }
+    }
+    @media (max-width: 480px) {
+      .hero-name { font-size: clamp(1.6rem,8.6vw,2.6rem); }
+      .hero-photo-wrap { width: 230px; height: 230px; }
+      .hero-photo { width: 170px; height: 170px; }
+      .photo-ring { width: 190px; height: 190px; }
+      .orbit { width: 212px; height: 212px; }
+      .video-glow { width: 230px; height: 230px; }
+      .hero-links { flex-direction: column; }
+      .hero-links a { justify-content: center; }
+      .scroll-indicator { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <nav class="top-nav" id="topNav">
+    <div class="top-nav-inner">
+      <a href="#hero" class="nav-brand">SMM</a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#awards">Awards</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <div class="nav-cv-group">
+        <a href="#cvDownload" class="nav-cv-btn primary">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+          CV
+        </a>
+      </div>
+
+      <div class="nav-social">
+        <a href="https://github.com/oodsystem" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+          <span class="tooltip">GitHub</span>
+        </a>
+        <a href="https://www.linkedin.com/in/mubasshirm/" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          <span class="tooltip">LinkedIn</span>
+        </a>
+        <a href="https://www.millenniumfellows.org/fellow/2025/brac/saiyed-mubasshir-mahmood" target="_blank" rel="noopener" aria-label="Millennium Fellowship">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg>
+          <span class="tooltip">Millennium Fellowship</span>
+        </a>
+      </div>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <main>
+
+    <section class="hero" id="hero">
+      <div class="aurora a"></div>
+      <div class="aurora b"></div>
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <h1 class="hero-name" id="heroName">
+              <span class="name-line">SAIYED</span>
+              <span class="name-line">MUBASSHIR</span>
+              <span class="name-line">MAHMOOD</span>
+            </h1>
+
+            <p class="hero-role">
+              Computer Science &amp; Engineering Graduate
+            </p>
+
+            <p class="hero-degree">
+              B.Sc. in Computer Science and Engineering, BRAC University<br>
+              Dhaka, Bangladesh
+            </p>
+          </div>
+
+          <div class="hero-photo-wrap">
+            <div class="video-glow"></div>
+            <div class="photo-ring"></div>
+            <div class="orbit"></div>
+            <div class="hero-photo" id="heroPhoto">
+              <img src="mubasshir_headshot.png" alt="Saiyed Mubasshir Mahmood">
+              <div class="photo-fallback" id="photoFallback">SM</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-indicator">
+        <span>Scroll</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-label">About</div>
+        <h2 class="section-title">Professional <span class="accent">Summary</span></h2>
+
+        <div class="about-text reveal">
+          <p>
+            Computer Science and Engineering graduate from <strong>BRAC University</strong> with practical experience in
+            <strong>software development</strong>, <strong>REST API testing</strong>, <strong>database management</strong>,
+            technical troubleshooting, and IT-related projects. Currently working as a
+            <span class="highlight">Trainee Software Engineer at Pridesys IT Ltd.</span>, developing familiarity with ERP
+            applications, Java, Spring Boot, and PostgreSQL. Possess a strong foundation in Windows environments, software
+            troubleshooting, documentation, and problem-solving.
+          </p>
+          <br>
+          <p>
+            A dedicated, honest, and dependable team player who takes responsibility seriously, learns quickly, and is
+            committed to delivering reliable results and maintaining smooth operations. Brings a track record of translating
+            requirements into working systems &mdash; from process-driven dashboards to role-based workflow tools &mdash;
+            alongside proven leadership and cross-functional collaboration as
+            <span class="highlight">Millennium Fellow</span>, <span class="highlight">Campus Director</span>, and
+            <span class="highlight">Global Admissions Committee member</span> with the Millennium Campus Network
+            (selected from 60,000+ global applicants). Enthusiastic, adaptable under pressure, and committed to
+            continuous growth across diverse technical and professional domains.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <div class="section-label">Career</div>
+        <h2 class="section-title">Experience &amp; <span class="accent">Leadership</span></h2>
+
+        <div class="timeline">
+
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+            <div class="timeline-header">
+              <div>
+                <div class="timeline-title">Trainee Software Engineer</div>
+                <div class="timeline-org">
+                  <a href="https://pridesys.com/" target="_blank" rel="noopener">Pridesys IT Ltd.</a>
+                </div>
+              </div>
+              <div class="timeline-date">Oct 2026 &mdash; Present</div>
+            </div>
+            <ul class="timeline-bullets">
+              <li>Developing familiarity with ERP applications, business processes, and enterprise software operations while learning Java, Spring Boot, Gradle, and PostgreSQL.</li>
+              <li>Working on technical implementation, debugging, and understanding software systems that support business operations.</li>
+            </ul>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+            <div class="timeline-header">
+              <div>
+                <div class="timeline-title">Global Admissions Committee Member</div>
+                <div class="timeline-org">Millennium Campus Network</div>
+              </div>
+              <div class="timeline-date">2026</div>
+            </div>
+            <ul class="timeline-bullets">
+              <li>Served on the 2026 Global Admissions Committee, supporting selection of the Millennium Fellowship Class of 2026.</li>
+              <li>Reviewed 21 confidential applications using a structured evaluation rubric, contributing to a global process evaluating 27,000+ Round 2 applications from 100+ countries.</li>
+              <li>Collaborated with fellow alumni and the MCN Admissions Team to ensure a fair, consistent, and well-documented review process.</li>
+            </ul>
+            <div class="timeline-links">
+              <a href="https://drive.google.com/file/d/1jaFnM3WKs9PKsZjcrtTZnOFUh3wW7Omi/view?usp=drive_link" target="_blank" rel="noopener">Certificate</a>
+              <a href="https://drive.google.com/file/d/1dkqrzzb1Q8_ajOCRkPqjvHQaPQ0iQWAU/view?usp=drive_link" target="_blank" rel="noopener">Letter of Recommendation</a>
+            </div>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+            <div class="timeline-header">
+              <div>
+                <div class="timeline-title">Millennium Fellow &amp; Campus Director</div>
+                <div class="timeline-org">Millennium Campus Network</div>
+              </div>
+              <div class="timeline-date">2025</div>
+            </div>
+            <ul class="timeline-bullets">
+              <li>Selected as Millennium Fellow and Campus Director for BRAC University out of 60,000+ global applicants.</li>
+              <li>Led campus-level social impact initiatives aligned with the UN Sustainable Development Goals, coordinating cross-functional teams and communicating progress to stakeholders.</li>
+            </ul>
+            <div class="timeline-links">
+              <a href="https://drive.google.com/file/d/1xkfxgDl3FrXALbbeN6vWy02rQHXxVyEV/view?usp=drive_link" target="_blank" rel="noopener">Certificate</a>
+              <a href="https://drive.google.com/file/d/1oZAlmhIzs_NzLZQG3t_hjCvkxwBDid-4/view?usp=drive_link" target="_blank" rel="noopener">Letter of Acknowledgement</a>
+            </div>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+            <div class="timeline-header">
+              <div>
+                <div class="timeline-title">Treasurer</div>
+                <div class="timeline-org">IEEE AESS BRACU Student Branch Chapter</div>
+              </div>
+              <div class="timeline-date">2024</div>
+            </div>
+            <ul class="timeline-bullets">
+              <li>Served in the Executive Body of Bangladesh's only IEEE Aerospace and Electronic Systems Society (AESS) Student Branch Chapter, fulfilling key administrative and financial responsibilities.</li>
+              <li>Managed chapter budgeting, fund allocation, and expenditure tracking to ensure transparent financial operations for all chapter activities.</li>
+              <li>Organized technical webinars, expert sessions, and awareness events to promote AESS within the university community and encourage student membership and engagement.</li>
+              <li>Co-organized the Satellite Expedition Contest, coordinating logistics, communications, speaker outreach, and event materials.</li>
+            </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-label">Portfolio</div>
+        <h2 class="section-title">Technical <span class="accent">Projects</span></h2>
+
+        <div class="projects-grid">
+
+          <div class="project-card">
+            <div class="project-year">2026</div>
+            <div class="project-name">
+              <a href="https://github.com/oodsystem/LiftLagbe" target="_blank" rel="noopener">LiftLagbe &mdash; Microservices Ride-Sharing Platform</a>
+            </div>
+            <div class="project-tags">
+              <span class="project-tag">Java 21</span>
+              <span class="project-tag">Spring Boot</span>
+              <span class="project-tag">React</span>
+              <span class="project-tag">TypeScript</span>
+              <span class="project-tag">PostgreSQL</span>
+              <span class="project-tag">Gradle</span>
+              <span class="project-tag">Docker</span>
+            </div>
+            <ul class="project-desc">
+              <li>Designed and built a microservices-based carpooling platform with an API Gateway and five Spring Boot services, each owning a separate PostgreSQL database.</li>
+              <li>Implemented JWT authentication with rotating refresh tokens, role-based passenger/driver/admin workflows, ride and seat management, in-app notifications, and fare/commission reporting.</li>
+            </ul>
+          </div>
+
+          <div class="project-card">
+            <div class="project-year">2026</div>
+            <div class="project-name">
+              <a href="https://github.com/oodsystem/delivery-management-system" target="_blank" rel="noopener">Delivery Management System</a>
+            </div>
+            <div class="project-tags">
+              <span class="project-tag">React</span>
+              <span class="project-tag">TypeScript</span>
+              <span class="project-tag">Spring Boot</span>
+              <span class="project-tag">PostgreSQL</span>
+              <span class="project-tag">Docker</span>
+              <span class="project-tag">Azure</span>
+            </div>
+            <ul class="project-desc">
+              <li>Developed a role-based application with REST APIs, database integration, user management, and delivery tracking.</li>
+              <li>Prepared deployment using Docker Compose and Azure VM.</li>
+            </ul>
+          </div>
+
+          <div class="project-card">
+            <div class="project-year">2026</div>
+            <div class="project-name">
+              <a href="https://github.com/oodsystem/blockchain-it-asset-management" target="_blank" rel="noopener">Blockchain-Based IT Asset Management System</a>
+            </div>
+            <div class="project-tags">
+              <span class="project-tag">Hyperledger Fabric</span>
+              <span class="project-tag">Node.js</span>
+              <span class="project-tag">Express.js</span>
+              <span class="project-tag">CouchDB</span>
+              <span class="project-tag">Docker</span>
+            </div>
+            <ul class="project-desc">
+              <li>Developed backend APIs and smart contracts for digital asset tracking, demonstrating practical exposure to IT asset management concepts and system integration.</li>
+              <li>Built a system for asset registration, custody tracking, and ownership transfer, translating a manual administrative process into a structured digital workflow.</li>
+              <li>Developed chaincode (smart contracts) for CRUD operations and role-based access control for asset custody records.</li>
+              <li>Containerised the full deployment with Docker and Docker Compose for reproducible setup.</li>
+            </ul>
+          </div>
+
+          <div class="project-card">
+            <div class="project-year">2026</div>
+            <div class="project-name">
+              <a href="https://github.com/oodsystem/CSE446-project" target="_blank" rel="noopener">Humanitarian Aid &amp; Relief Escrow DApp</a>
+            </div>
+            <div class="project-tags">
+              <span class="project-tag">Solidity</span>
+              <span class="project-tag">Truffle</span>
+              <span class="project-tag">Ganache</span>
+              <span class="project-tag">Web3.js</span>
+              <span class="project-tag">MetaMask</span>
+              <span class="project-tag">HTML/CSS/JS</span>
+            </div>
+            <ul class="project-desc">
+              <li>Mapped a real multi-party approval process (donors, agencies, UN arbiters) into role-based smart contracts and a corresponding front-end workflow.</li>
+              <li>Built a real-time, event-driven UI so each stakeholder role could track fund status without needing technical blockchain knowledge &mdash; prioritizing usability for non-crypto-native users.</li>
+              <li>Integrated MetaMask wallet connectivity into a simplified user flow.</li>
+            </ul>
+          </div>
+
+          <div class="project-card">
+            <div class="project-year">2026</div>
+            <div class="project-name">
+              <a href="https://github.com/oodsystem/breast-ultrasound-detection" target="_blank" rel="noopener">Breast Ultrasound Image Detection</a>
+            </div>
+            <div class="project-tags">
+              <span class="project-tag">PyTorch</span>
+              <span class="project-tag">TensorFlow</span>
+              <span class="project-tag">Python</span>
+            </div>
+            <ul class="project-desc">
+              <li>Built a multi-task U-Net for lesion segmentation and classification.</li>
+              <li>Achieved 86.36% accuracy and 0.73 Dice score.</li>
+              <li>Benchmarked against EfficientNetB0 + classical ML models.</li>
+            </ul>
+          </div>
+
+          <div class="project-card">
+            <div class="project-year">2025</div>
+            <div class="project-name">
+              <a href="https://github.com/oodsystem/BeejDalal" target="_blank" rel="noopener">BeejDalal &mdash; Agricultural Marketplace Platform</a>
+            </div>
+            <div class="project-tags">
+              <span class="project-tag">Figma</span>
+              <span class="project-tag">React</span>
+              <span class="project-tag">TypeScript</span>
+              <span class="project-tag">Node.js</span>
+              <span class="project-tag">Express.js</span>
+              <span class="project-tag">MongoDB</span>
+              <span class="project-tag">Tailwind CSS</span>
+            </div>
+            <ul class="project-desc">
+              <li>Designed the UI in Figma before development, then built a full-stack marketplace connecting farmers and buyers through competitive bidding and transaction workflows, focused on clear, intuitive navigation for non-technical users.</li>
+              <li>Built an analytics dashboard and notification system to give users visibility into bids, transactions, and disputes &mdash; improving transparency across the process.</li>
+              <li>Implemented a dispute-handling workflow, translating a real operational process into a structured, user-facing feature.</li>
+            </ul>
+          </div>
+
+          <div class="project-card">
+            <div class="project-year">2025</div>
+            <div class="project-name">
+              <a href="https://github.com/oodsystem/Thesis-Sync" target="_blank" rel="noopener">Thesis Sync &mdash; Thesis Collaboration Platform</a>
+            </div>
+            <div class="project-tags">
+              <span class="project-tag">Figma</span>
+              <span class="project-tag">React</span>
+              <span class="project-tag">Node.js</span>
+              <span class="project-tag">MongoDB</span>
+              <span class="project-tag">Socket.IO</span>
+              <span class="project-tag">Tailwind CSS</span>
+              <span class="project-tag">Postman</span>
+            </div>
+            <ul class="project-desc">
+              <li>Designed the interface in Figma before development, then built an end-to-end collaborative platform supporting thesis teams through messaging, Kanban-style task boards, file sharing, and video calls.</li>
+              <li>Focused UI decisions on reducing friction between multiple asynchronous workflows (chat, tasks, files) within a single, coherent user experience.</li>
+              <li>Performed manual API testing with Postman and browser-based functional and integration checks.</li>
+            </ul>
+          </div>
+
+          <div class="project-card">
+            <div class="project-year">2025</div>
+            <div class="project-name">
+              <a href="https://github.com/oodsystem/movie-rating-prediction" target="_blank" rel="noopener">Multiclass Movie Rating Prediction</a>
+            </div>
+            <div class="project-tags">
+              <span class="project-tag">Scikit-learn</span>
+              <span class="project-tag">TensorFlow</span>
+              <span class="project-tag">Python</span>
+            </div>
+            <ul class="project-desc">
+              <li>Built a full ML pipeline with preprocessing, encoding, scaling, and 5 comparative models.</li>
+              <li>Used K-Means with PCA visualization for clustering analysis.</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-label">Capabilities</div>
+        <h2 class="section-title">Technical <span class="accent">Skills</span></h2>
+
+        <div class="skills-worded">
+          <div class="skill-row reveal">
+            <div class="skill-row-label">Operating Systems:</div>
+            <div class="skill-row-items">Windows, Linux (Ubuntu/WSL)</div>
+          </div>
+          <div class="skill-row reveal">
+            <div class="skill-row-label">Programming:</div>
+            <div class="skill-row-items">Java, TypeScript, JavaScript, Python, C++, C#, SQL, Solidity</div>
+          </div>
+          <div class="skill-row reveal">
+            <div class="skill-row-label">Frameworks:</div>
+            <div class="skill-row-items">Spring Boot, React, Node.js, Express.js</div>
+          </div>
+          <div class="skill-row reveal">
+            <div class="skill-row-label">Databases:</div>
+            <div class="skill-row-items">PostgreSQL, MongoDB, CouchDB</div>
+          </div>
+          <div class="skill-row reveal">
+            <div class="skill-row-label">UI &amp; Frontend:</div>
+            <div class="skill-row-items">Figma, Tailwind CSS, Responsive Web UI, Dashboard Design</div>
+          </div>
+          <div class="skill-row reveal">
+            <div class="skill-row-label">Blockchain &amp; Digital Assets:</div>
+            <div class="skill-row-items">Solidity, Smart Contracts, Hyperledger Fabric, Truffle, Ganache, Web3.js, MetaMask</div>
+          </div>
+          <div class="skill-row reveal">
+            <div class="skill-row-label">ML &amp; Data:</div>
+            <div class="skill-row-items">PyTorch, TensorFlow, Scikit-learn</div>
+          </div>
+          <div class="skill-row reveal">
+            <div class="skill-row-label">Testing &amp; Documentation:</div>
+            <div class="skill-row-items">Software troubleshooting, Postman API testing, manual testing, debugging, technical documentation</div>
+          </div>
+          <div class="skill-row reveal">
+            <div class="skill-row-label">Tools &amp; Applications:</div>
+            <div class="skill-row-items">Microsoft Office (Excel, Word, PowerPoint), Git, GitHub, Gradle, Docker, Figma, Azure, JWT</div>
+          </div>
+          <div class="skill-row reveal">
+            <div class="skill-row-label">Professional Skills:</div>
+            <div class="skill-row-items">Problem-solving, teamwork, communication, accountability, adaptability, stakeholder communication, leadership, cross-functional collaboration, process analysis, presenting to non-technical audiences, working under pressure, willingness to learn</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container">
+        <div class="section-label">Academics</div>
+        <h2 class="section-title">Education</h2>
+
+        <div class="education-list">
+          <div class="education-item reveal">
+            <div>
+              <div class="education-degree">B.Sc. in Computer Science &amp; Engineering</div>
+              <div class="education-school">BRAC University</div>
+            </div>
+            <div class="education-meta">2026</div>
+          </div>
+          <div class="education-item reveal">
+            <div>
+              <div class="education-degree">Higher Secondary Certificate (H.S.C) &mdash; Science</div>
+              <div class="education-school">Dhaka College</div>
+            </div>
+            <div class="education-meta">2019</div>
+          </div>
+          <div class="education-item reveal">
+            <div>
+              <div class="education-degree">Secondary School Certificate (S.S.C) &mdash; Science</div>
+              <div class="education-school">Ideal School and College</div>
+            </div>
+            <div class="education-meta">2017</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="awards">
+      <div class="container">
+        <div class="section-label">Recognition</div>
+        <h2 class="section-title">Awards &amp; <span class="gold">Certifications</span></h2>
+
+        <div class="cert-grid">
+          <div class="cert-card reveal">
+            <div class="cert-year">2026</div>
+            <div class="cert-name">Global Admissions Committee Certificate</div>
+            <div class="cert-org">Millennium Campus Network</div>
+            <a class="cert-link" href="https://drive.google.com/file/d/1jaFnM3WKs9PKsZjcrtTZnOFUh3wW7Omi/view?usp=drive_link" target="_blank" rel="noopener">View Certificate &rarr;</a>
+          </div>
+          <div class="cert-card reveal">
+            <div class="cert-year">2026</div>
+            <div class="cert-name">Letter of Recommendation</div>
+            <div class="cert-org">Millennium Campus Network</div>
+            <a class="cert-link" href="https://drive.google.com/file/d/1dkqrzzb1Q8_ajOCRkPqjvHQaPQ0iQWAU/view?usp=drive_link" target="_blank" rel="noopener">View Letter &rarr;</a>
+          </div>
+          <div class="cert-card reveal">
+            <div class="cert-year">2025</div>
+            <div class="cert-name">Millennium Fellowship Certificate</div>
+            <div class="cert-org">Millennium Campus Network</div>
+            <a class="cert-link" href="https://drive.google.com/file/d/1xkfxgDl3FrXALbbeN6vWy02rQHXxVyEV/view?usp=drive_link" target="_blank" rel="noopener">View Certificate &rarr;</a>
+          </div>
+          <div class="cert-card reveal">
+            <div class="cert-year">2025</div>
+            <div class="cert-name">Millennium Fellowship Letter of Acknowledgement</div>
+            <div class="cert-org">Millennium Campus Network</div>
+            <a class="cert-link" href="https://drive.google.com/file/d/1oZAlmhIzs_NzLZQG3t_hjCvkxwBDid-4/view?usp=drive_link" target="_blank" rel="noopener">View Letter &rarr;</a>
+          </div>
+          <div class="cert-card reveal">
+            <div class="cert-year">2023</div>
+            <div class="cert-name">Duke of Edinburgh's International Award &mdash; Bronze</div>
+            <div class="cert-org">International Award Programme</div>
+            <a class="cert-link" href="https://drive.google.com/file/d/1Gmd2o3HvdsNMu-CPUV87pshFo7eqe0f0/view?usp=drive_link" target="_blank" rel="noopener">View Certificate &rarr;</a>
+          </div>
+        </div>
+
+        <div style="margin-top: 4rem">
+          <div class="section-label">Language Proficiency</div>
+          <div class="languages-row">
+            <div class="lang-item reveal">
+              <div class="lang-name">English</div>
+              <div class="lang-level">Fluent &mdash; Speaking &amp; Writing</div>
+              <div class="lang-bar"><div class="lang-bar-fill" style="--w:95%"></div></div>
+            </div>
+            <div class="lang-item reveal">
+              <div class="lang-name">Bangla</div>
+              <div class="lang-level">Fluent &mdash; Speaking &amp; Writing</div>
+              <div class="lang-bar"><div class="lang-bar-fill" style="--w:100%"></div></div>
+            </div>
+            <div class="lang-item reveal">
+              <div class="lang-name">Hindi</div>
+              <div class="lang-level">Professional Working Proficiency</div>
+              <div class="lang-bar"><div class="lang-bar-fill" style="--w:75%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="additional-box reveal" style="margin-top: 3rem">
+          <div class="section-label" style="margin-bottom: 1rem">Additional Information</div>
+          <p>
+            Willing to travel outside Dhaka and provide operational support during weekends, public holidays,
+            and major festivals. Committed to maintaining a respectful, safe, and inclusive working environment
+            and following organizational safeguarding policies and reporting procedures.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <div class="section-label" style="justify-content: center">Connect</div>
+
+        <h2 class="contact-heading">
+          Let's build<br>something <span class="accent">together</span>
+        </h2>
+
+        <p class="contact-sub">
+          Enthusiastic, adaptable, and ready to contribute across diverse technical and professional domains.
+          Available to join immediately with complete dedication.
+        </p>
+
+        <!-- SINGLE DOWNLOAD CV BUTTON -->
+        <div class="contact-links">
+          <a class="contact-link" href="mailto:s.mubs.ood@gmail.com">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            s.mubs.ood@gmail.com
+          </a>
+          <a class="contact-link" href="https://github.com/oodsystem" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            github.com/oodsystem
+          </a>
+          <a class="contact-link" href="https://www.linkedin.com/in/mubasshirm/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            linkedin.com/in/mubasshirm
+          </a>
+          <a class="contact-link" href="https://www.millenniumfellows.org/fellow/2025/brac/saiyed-mubasshir-mahmood" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg>
+            MCN Fellow Profile
+          </a>
+          <a id="cvDownload" class="contact-link cv-download-btn" href="Saiyed Mubasshir Mahmood_CV_2026.pdf" download>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+            Download CV (PDF)
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <button class="to-top" id="toTop" aria-label="Back to top">&uarr;</button>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Saiyed Mubasshir Mahmood &mdash; Dhaka, Bangladesh</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var $ = function (s) { return document.querySelector(s); };
+      var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Photo fallback
+      var img = $('.hero-photo img');
+      function fallback() { img.style.display = 'none'; $('#photoFallback').style.display = 'flex'; }
+      img.addEventListener('error', fallback);
+      if (img.complete && !img.naturalWidth) fallback();
+
+      // Letter-by-letter name
+      var n = 0;
+      $$('.name-line').forEach(function (line) {
+        var word = line.textContent;
+        line.setAttribute('aria-label', word);
+        line.innerHTML = word.split('').map(function (c) {
+          return '<span class="char" aria-hidden="true" style="--i:' + (n++) + '">' + c + '</span>';
+        }).join('');
+      });
+
+      // Scroll reveal, staggered within each group
+      $$('.section-label, .section-title, .project-card, .contact-heading, .contact-sub').forEach(function (el) {
+        el.classList.add('reveal');
+      });
+      var items = $$('.reveal');
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          var k = 0;
+          entries.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            var el = e.target;
+            el.style.setProperty('--d', (k++ * 0.08) + 's');
+            el.classList.add('in');
+            io.unobserve(el);
+            // drop the delay afterwards so hover stays instant
+            setTimeout(function () { el.style.removeProperty('--d'); }, 1600);
+          });
+        }, { rootMargin: '0px 0px -8% 0px' });
+        items.forEach(function (el) { io.observe(el); });
+      } else {
+        items.forEach(function (el) { el.classList.add('in'); });
+      }
+
+      // Cursor spotlight on cards
+      $$('.project-card, .skill-row, .education-item, .cert-card, .lang-item, .timeline-card').forEach(function (card) {
+        card.classList.add('spot');
+        card.addEventListener('pointermove', function (e) {
+          var r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        });
+      });
+
+      // Gradient edge that tracks the cursor
+      $$('.spot').forEach(function (card) {
+        var edge = document.createElement('span');
+        edge.className = 'edge';
+        card.appendChild(edge);
+      });
+
+      // Magnetic buttons and photo parallax (mouse only)
+      if (!reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        $$('.hero-links a, .nav-cv-btn, .contact-link').forEach(function (b) {
+          b.classList.add('magnetic');
+          b.addEventListener('pointermove', function (e) {
+            var r = b.getBoundingClientRect();
+            b.style.setProperty('--tx', (e.clientX - r.left - r.width / 2) * 0.12 + 'px');
+            b.style.setProperty('--ty', (e.clientY - r.top - r.height / 2) * 0.2 + 'px');
+          });
+          b.addEventListener('pointerleave', function () {
+            b.style.removeProperty('--tx');
+            b.style.removeProperty('--ty');
+          });
+        });
+        var photo = $('.hero-photo-wrap');
+        $('#hero').addEventListener('pointermove', function (e) {
+          photo.style.setProperty('--px', (e.clientX / window.innerWidth - 0.5) * 18 + 'px');
+          photo.style.setProperty('--py', (e.clientY / window.innerHeight - 0.5) * 18 + 'px');
+        });
+      }
+
+      var toTop = $('#toTop');
+      toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
+
+      // Progress bar, nav state, active link, timeline fill
+      var nav = $('#topNav'), bar = $('#scrollProgress'), timeline = $('.timeline');
+      var links = $$('.nav-links a'), sections = $$('section[id]');
+      function onScroll() {
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.transform = 'scaleX(' + (max > 0 ? window.scrollY / max : 0) + ')';
+        nav.classList.toggle('scrolled', window.scrollY > 30);
+        toTop.classList.toggle('show', window.scrollY > 600 && window.scrollY < max - 200);
+        var current = '';
+        sections.forEach(function (s) {
+          if (s.getBoundingClientRect().top < window.innerHeight * 0.4) current = s.id;
+        });
+        if (max > 0 && window.scrollY >= max - 4) current = 'contact';
+        links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + current); });
+        var r = timeline.getBoundingClientRect();
+        var p = Math.min(1, Math.max(0, (window.innerHeight * 0.7 - r.top) / r.height));
+        timeline.style.setProperty('--line', p);
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      onScroll();
+
+      // Mobile menu
+      var toggle = $('#navToggle'), menu = $('#navLinks');
+      function setMenu(open) {
+        toggle.classList.toggle('open', open);
+        menu.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', open);
+      }
+      toggle.addEventListener('click', function () { setMenu(!menu.classList.contains('open')); });
+      links.forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+
+      // CV buttons: bring the download button to the middle of the screen and highlight it
+      var cv = $('.cv-download-btn');
+      $$('a[href="#cvDownload"]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          setMenu(false);
+          $$('#contact .reveal').forEach(function (el) { el.classList.add('in'); });
+          cv.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+          cv.classList.remove('flash');
+          void cv.offsetWidth; // restart the highlight
+          cv.classList.add('flash');
+          cv.focus({ preventScroll: true });
+        });
+      });
+    })();
+  </script>
+
+</body>
+</html>

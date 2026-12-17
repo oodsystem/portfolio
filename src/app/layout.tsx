@@ -1,30 +1,33 @@
 import type { Metadata } from 'next'
-import { Inter, JetBrains_Mono } from 'next/font/google'
+import { Space_Grotesk, JetBrains_Mono, Orbitron } from 'next/font/google'
 import './globals.css'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import ScrollToTop from '@/components/ui/ScrollToTop'
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
-const jetbrains = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono' })
+const spaceGrotesk = Space_Grotesk({ subsets: ['latin'], variable: '--font-space-grotesk' })
+const jetbrains = JetBrains_Mono({ subsets: ['latin'], variable: '--font-jetbrains' })
+const orbitron = Orbitron({ subsets: ['latin'], variable: '--font-orbitron' })
 
 export const metadata: Metadata = {
   title: 'Saiyed Mubasshir Mahmood | Blockchain & Full-Stack Developer',
   description:
-    'Portfolio of Saiyed Mubasshir Mahmood — Blockchain & Full-Stack Developer at BRAC University, ETH Global attendee.',
+    'Portfolio of Saiyed Mubasshir Mahmood — B.Sc. CSE at BRAC University, Millennium Fellow, MCN Global Admission Committee Member, blockchain smart-contract engineer.',
   keywords: [
     'blockchain developer',
     'full-stack developer',
-    'ethereum',
-    'hyperledger',
     'solidity',
-    'react developer',
+    'smart contracts',
+    'ethereum',
+    'react',
     'BRAC University',
+    'millennium fellow',
+    'MCN',
   ],
   openGraph: {
     title: 'Saiyed Mubasshir Mahmood | Blockchain & Full-Stack Developer',
     description:
-      'Blockchain & Full-Stack Developer building decentralized applications and full-stack platforms.',
+      'Blockchain & Full-Stack Developer building decentralised applications and full-stack platforms. Millennium Fellow at BRAC University.',
     type: 'website',
     locale: 'en_US',
   },
@@ -36,8 +39,8 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={inter.variable + ' ' + jetbrains.variable}>
-      <body className="bg-primary text-slate-100 font-sans antialiased">
+    <html lang="en" className={`${spaceGrotesk.variable} ${jetbrains.variable} ${orbitron.variable}`}>
+      <body className="bg-white text-gray-900 font-sans antialiased">
         <Navbar />
         <main>{children}</main>
         <Footer />

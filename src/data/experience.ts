@@ -1,7 +1,7 @@
 export interface Experience {
   title: string
   organization: string
-  type: 'work' | 'volunteer' | 'project'
+  type: 'work' | 'volunteer' | 'leadership'
   startDate: string
   endDate: string
   current?: boolean
@@ -11,46 +11,105 @@ export interface Experience {
 
 export const experiences: Experience[] = [
   {
-    title: 'Blockchain Developer',
-    organization: 'Academic & Research Projects',
-    type: 'project',
+    title: 'Global Admission Committee Member',
+    organization: 'Millennium Campus Network',
+    type: 'leadership',
+    startDate: '2026',
+    endDate: 'Present',
+    current: true,
+    description:
+      'Reviewed and evaluated international fellowship applications for MCN Class of 2026.',
+    highlights: [
+      'Reviewed and evaluated international fellowship applications for MCN Class of 2026',
+    ],
+  },
+  {
+    title: 'Millennium Fellow & Campus Director',
+    organization: 'Millennium Campus Network',
+    type: 'leadership',
+    startDate: '2025',
+    endDate: 'Present',
+    current: true,
+    description:
+      'Selected as Millennium Fellow and Campus Director for BRAC University, leading campus-level social impact initiatives aligned with the UN Sustainable Development Goals.',
+    highlights: [
+      'Selected as Millennium Fellow and Campus Director for BRAC University',
+      'Led campus-level social impact initiatives aligned with the UN SDGs',
+    ],
+  },
+  {
+    title: 'Treasurer',
+    organization: 'IEEE AESS BRACU SB Chapter',
+    type: 'leadership',
     startDate: '2024',
     endDate: 'Present',
     current: true,
     description:
-      'Designing and developing blockchain-based solutions for enterprise asset management and humanitarian aid distribution.',
+      'Managed chapter budgeting, expenditure tracking, and financial reporting.',
     highlights: [
-      'Built a full Hyperledger Fabric network for IT asset lifecycle management',
-      'Developed Solidity escrow smart contracts for on-chain humanitarian aid distribution',
-      'Implemented Docker-based deployment pipelines for blockchain networks',
+      'Managed chapter budgeting, expenditure tracking, and financial reporting',
     ],
   },
   {
-    title: 'Full-Stack Developer',
-    organization: 'Freelance & Academic',
-    type: 'work',
-    startDate: '2023',
+    title: 'Member',
+    organization: 'IEEE BRACU Student Branch',
+    type: 'leadership',
+    startDate: '2022',
     endDate: 'Present',
     current: true,
     description:
-      'Building end-to-end web applications with modern React, Node.js, and real-time technologies.',
+      'Participated in technical workshops, seminars, and IEEE events.',
     highlights: [
-      'Developed Thesis-Sync with real-time collaboration, video calling, and AI chatbot',
-      'Built BeejDalal agricultural marketplace with React 19 and TypeScript',
-      'Implemented Socket.IO-powered real-time features and WebRTC video calls',
+      'Participated in technical workshops, seminars, and IEEE events',
     ],
   },
   {
-    title: 'Research Assistant',
-    organization: 'BRAC University',
-    type: 'volunteer',
-    startDate: '2023',
+    title: 'Executive',
+    organization: 'BRAC University Leadership Development Forum',
+    type: 'leadership',
+    startDate: '2022',
     endDate: '2024',
     description:
-      'Assisting faculty with research in blockchain technology and software engineering.',
+      'Facilitated leadership development programmes and student engagement workshops.',
     highlights: [
-      'Contributed to academic papers on distributed ledger technology',
-      'Mentored junior students in blockchain development fundamentals',
+      'Facilitated leadership development programmes and student engagement workshops',
+    ],
+  },
+  {
+    title: 'Member, Event Management',
+    organization: 'Robotics Club of BRAC University',
+    type: 'leadership',
+    startDate: '2022',
+    endDate: 'Present',
+    current: true,
+    description:
+      'Coordinated logistics for robotics competitions and university-level events.',
+    highlights: [
+      'Coordinated logistics for robotics competitions and university-level events',
+    ],
+  },
+  {
+    title: 'Duke of Edinburgh\'s Award – Bronze Recipient',
+    organization: 'International Award Programme',
+    type: 'leadership',
+    startDate: '2023',
+    endDate: '2023',
+    description:
+      'Completed all Bronze Award sections including community service and expedition.',
+    highlights: [
+      'Completed all Bronze Award sections including community service and expedition',
+    ],
+  },
+  {
+    title: 'Accelerator',
+    organization: 'Jagannath University IT Society',
+    type: 'volunteer',
+    startDate: '2020',
+    endDate: '2021',
+    description:
+      'Supported IT events, workshops, and student engagement activities.',
+    highlights: [
+      'Supported IT events, workshops, and student engagement activities',
     ],
   },
 ]

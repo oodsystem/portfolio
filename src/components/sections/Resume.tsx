@@ -18,13 +18,12 @@ export default function Resume() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
         {/* Experience Timeline */}
         <div>
-          <h3 className="flex items-center gap-2 text-lg font-semibold text-slate-200 mb-6">
+          <h3 className="flex items-center gap-2 text-lg font-semibold text-gray-900 mb-6 font-display">
             <FiBriefcase className="text-accent" size={20} />
-            Experience
+            Experience &amp; Leadership
           </h3>
           <div className="relative">
-            {/* Timeline line */}
-            <div className="absolute left-[7px] top-2 bottom-2 w-px bg-slate-800" />
+            <div className="absolute left-[7px] top-2 bottom-2 w-px bg-crimson-200" />
 
             <div className="space-y-8">
               {experiences.map((exp, i) => (
@@ -36,21 +35,20 @@ export default function Resume() {
 
         {/* Education & Certifications */}
         <div>
-          {/* Education */}
-          <h3 className="flex items-center gap-2 text-lg font-semibold text-slate-200 mb-6">
+          <h3 className="flex items-center gap-2 text-lg font-semibold text-gray-900 mb-6 font-display">
             <FiBookOpen className="text-accent" size={20} />
             Education
           </h3>
           <div className="space-y-4 mb-10">
             {education.map((edu, i) => (
-              <div key={i} className="glass-card p-5 rounded-xl">
+              <div key={i} className="nft-card p-5 rounded-xl">
                 <p className="text-accent text-xs font-mono mb-1">
                   {edu.startYear} — {edu.endYear}
                 </p>
-                <h4 className="text-base font-semibold text-slate-100">
-                  {edu.degree} in {edu.field}
+                <h4 className="text-base font-semibold text-gray-900">
+                  {edu.degree}
                 </h4>
-                <p className="text-sm text-slate-400 mb-3">
+                <p className="text-sm text-gray-500 mb-3">
                   {edu.institution}
                 </p>
                 {edu.highlights && (
@@ -58,7 +56,7 @@ export default function Resume() {
                     {edu.highlights.map((h, j) => (
                       <li
                         key={j}
-                        className="flex items-start gap-2 text-xs text-slate-500"
+                        className="flex items-start gap-2 text-xs text-gray-400"
                       >
                         <span className="mt-1 w-1 h-1 rounded-full bg-accent flex-shrink-0" />
                         {h}
@@ -70,25 +68,24 @@ export default function Resume() {
             ))}
           </div>
 
-          {/* Certifications */}
-          <h3 className="flex items-center gap-2 text-lg font-semibold text-slate-200 mb-6">
+          <h3 className="flex items-center gap-2 text-lg font-semibold text-gray-900 mb-6 font-display">
             <FiAward className="text-accent" size={20} />
-            Certifications &amp; Achievements
+            Certifications &amp; Awards
           </h3>
           <div className="space-y-3">
             {certifications.map((cert, i) => (
               <div
                 key={i}
-                className="flex items-center justify-between p-4 glass-card rounded-xl"
+                className="flex items-center justify-between p-4 nft-card rounded-xl"
               >
                 <div>
-                  <p className="text-sm font-medium text-slate-200">
+                  <p className="text-sm font-medium text-gray-900">
                     {cert.name}
                   </p>
-                  <p className="text-xs text-slate-500">{cert.issuer}</p>
+                  <p className="text-xs text-gray-500">{cert.issuer}</p>
                 </div>
                 {cert.year && (
-                  <Badge variant="green">{cert.year}</Badge>
+                  <Badge variant="accent">{cert.year}</Badge>
                 )}
               </div>
             ))}
@@ -98,10 +95,10 @@ export default function Resume() {
 
       {/* Technical Skills */}
       <div>
-        <h3 className="text-lg font-semibold text-slate-200 mb-6">
+        <h3 className="text-lg font-semibold text-gray-900 mb-6 font-display">
           Technical Skills
         </h3>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
           {skillCategories.map((cat, i) => (
             <SkillColumn key={cat.name} category={cat} index={i} />
           ))}
@@ -128,23 +125,22 @@ function TimelineItem({
       }`}
       style={{ transitionDelay: `${index * 100}ms` }}
     >
-      {/* Dot */}
-      <div className="absolute left-0 top-1.5 w-[15px] h-[15px] rounded-full border-2 border-accent bg-primary z-10" />
+      <div className="absolute left-0 top-1.5 w-[15px] h-[15px] rounded-full border-2 border-accent bg-white z-10" />
 
       <p className="text-xs text-accent font-mono mb-1">
         {experience.startDate} — {experience.endDate}
         {experience.current && (
-          <span className="ml-2 text-emerald-400">Present</span>
+          <span className="ml-2 text-accent font-semibold">Current</span>
         )}
       </p>
-      <h4 className="text-base font-semibold text-slate-100">
+      <h4 className="text-base font-semibold text-gray-900">
         {experience.title}
       </h4>
-      <p className="text-sm text-slate-500 mb-2">{experience.organization}</p>
-      <p className="text-sm text-slate-400 mb-3">{experience.description}</p>
+      <p className="text-sm text-gray-500 mb-2">{experience.organization}</p>
+      <p className="text-sm text-gray-500 mb-3">{experience.description}</p>
       <ul className="space-y-1.5">
         {experience.highlights.map((h, i) => (
-          <li key={i} className="flex items-start gap-2 text-xs text-slate-500">
+          <li key={i} className="flex items-start gap-2 text-xs text-gray-400">
             <span className="mt-1.5 w-1 h-1 rounded-full bg-accent flex-shrink-0" />
             {h}
           </li>
@@ -171,12 +167,12 @@ function SkillColumn({
       }`}
       style={{ transitionDelay: `${index * 60}ms` }}
     >
-      <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">
+      <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3 font-display">
         {category.name}
       </p>
       <div className="space-y-2">
         {category.skills.map((skill) => (
-          <p key={skill} className="text-sm text-slate-300">
+          <p key={skill} className="text-sm text-gray-600">
             {skill}
           </p>
         ))}

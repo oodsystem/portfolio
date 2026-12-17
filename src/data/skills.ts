@@ -6,33 +6,28 @@ export interface SkillCategory {
 
 export const skillCategories: SkillCategory[] = [
   {
-    name: 'Blockchain / Web3',
-    icon: 'blockchain',
-    skills: ['Hyperledger Fabric', 'Solidity', 'Ethereum', 'Truffle', 'Ganache', 'Web3.js', 'MetaMask'],
-  },
-  {
-    name: 'Frontend',
+    name: 'Languages',
     icon: 'frontend',
-    skills: ['React', 'TypeScript', 'Next.js', 'Tailwind CSS', 'Vite', 'React 19'],
+    skills: ['JavaScript', 'TypeScript', 'Solidity', 'Python', 'C#', 'C++', 'Dart'],
   },
   {
-    name: 'Backend',
-    icon: 'backend',
-    skills: ['Node.js', 'Express.js', 'Socket.IO', 'REST APIs'],
+    name: 'Frameworks',
+    icon: 'blockchain',
+    skills: ['React.js', 'Node.js', 'Express.js', 'Tailwind CSS', 'Socket.IO'],
   },
   {
-    name: 'Databases',
-    icon: 'database',
-    skills: ['MongoDB', 'CouchDB'],
-  },
-  {
-    name: 'AI / ML',
+    name: 'Blockchain',
     icon: 'ai',
-    skills: ['PyTorch', 'scikit-learn'],
+    skills: ['Solidity', 'Smart Contracts', 'Truffle', 'Ganache', 'Web3.js', 'MetaMask'],
   },
   {
-    name: 'DevOps & Tools',
+    name: 'Database & Tools',
+    icon: 'database',
+    skills: ['MongoDB', 'Git', 'GitHub', 'Mongoose', 'JWT', 'Postman'],
+  },
+  {
+    name: 'Soft Skills',
     icon: 'devops',
-    skills: ['Docker', 'Git', 'Linux', 'VS Code'],
+    skills: ['Leadership', 'Communication', 'Problem Solving', 'Project Management'],
   },
 ]

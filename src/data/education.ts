@@ -16,29 +16,50 @@ export interface Certification {
 export const education: Education[] = [
   {
     institution: 'BRAC University',
-    degree: 'Bachelor of Science',
-    field: 'Computer Science & Engineering',
-    startYear: '2021',
-    endYear: '2025',
+    degree: 'B.Sc. in Computer Science & Engineering',
+    field: 'Computer Science',
+    startYear: '2022',
+    endYear: 'Present',
     highlights: [
-      'Thesis on blockchain-based systems',
-      'Relevant coursework: Blockchain Technology, Software Engineering, Database Systems',
+      '13th Semester, Running',
+    ],
+  },
+  {
+    institution: 'Dhaka College',
+    degree: 'Higher Secondary Certificate (H.S.C)',
+    field: 'Science',
+    startYear: '2019',
+    endYear: '2019',
+    highlights: [
+      'GPA: 5.00 / 5.00',
+    ],
+  },
+  {
+    institution: 'Ideal School and College',
+    degree: 'Secondary School Certificate (S.S.C)',
+    field: 'Science',
+    startYear: '2017',
+    endYear: '2017',
+    highlights: [
+      'GPA: 5.00 / 5.00',
     ],
   },
 ]
 
 export const certifications: Certification[] = [
   {
-    name: 'ETH Global Attendee',
-    issuer: 'ETH Global',
-    year: '2024',
+    name: 'Global Admission Committee Acknowledgement',
+    issuer: 'Millennium Campus Network',
+    year: '2026',
   },
   {
-    name: 'Blockchain Specialization',
-    issuer: 'University at Buffalo (Coursera)',
+    name: 'Millennium Fellowship Certificate',
+    issuer: 'Millennium Campus Network',
+    year: '2025',
   },
   {
-    name: 'Full-Stack Web Development',
-    issuer: 'Self-directed & Academic Projects',
+    name: 'Duke of Edinburgh\'s Award – Bronze',
+    issuer: 'International Award Programme',
+    year: '2023',
   },
 ]

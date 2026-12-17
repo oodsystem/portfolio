@@ -20,8 +20,8 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
     <div
       ref={ref}
       className={cn(
-        'glass-card rounded-xl p-6 sm:p-8 transition-all duration-500 glow-hover group',
-        project.featured && 'gradient-border border-l-2 border-l-accent sm:col-span-full',
+        'nft-card rounded-2xl p-6 sm:p-8 transition-all duration-500 group',
+        project.featured && 'gradient-border sm:col-span-full',
         isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
       )}
       style={{ transitionDelay: `${index * 100}ms` }}
@@ -32,18 +32,18 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
           <div
             className={cn(
               'w-10 h-10 rounded-lg flex items-center justify-center',
-              project.category === 'blockchain'
-                ? 'bg-blue-500/10 text-blue-400'
-                : 'bg-violet-500/10 text-violet-400'
+              project.category === 'ai'
+                ? 'bg-orange-50 text-orange-500'
+                : 'bg-crimson-50 text-accent'
             )}
           >
             <HiOutlineCube size={22} />
           </div>
           <div>
-            <h3 className="text-lg sm:text-xl font-bold text-slate-100 group-hover:text-white transition-colors">
+            <h3 className="text-lg sm:text-xl font-bold text-gray-900 group-hover:text-accent transition-colors font-display">
               {project.title}
             </h3>
-            <p className="text-sm text-muted">{project.subtitle}</p>
+            <p className="text-sm text-gray-400">{project.subtitle}</p>
           </div>
         </div>
         {project.featured && (
@@ -52,14 +52,14 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
       </div>
 
       {/* Description */}
-      <p className="text-slate-400 text-sm leading-relaxed mb-5">
+      <p className="text-gray-500 text-sm leading-relaxed mb-5">
         {project.description}
       </p>
 
       {/* Highlights */}
       <ul className="space-y-2 mb-5">
         {project.highlights.map((h, i) => (
-          <li key={i} className="flex items-start gap-2 text-sm text-slate-400">
+          <li key={i} className="flex items-start gap-2 text-sm text-gray-500">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" />
             {h}
           </li>
@@ -74,13 +74,13 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
       </div>
 
       {/* Links */}
-      <div className="flex items-center gap-3 pt-2 border-t border-slate-800">
+      <div className="flex items-center gap-3 pt-2 border-t border-gray-100">
         {project.github && (
           <a
             href={project.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-slate-400 hover:text-white bg-tertiary rounded-lg border border-slate-700 hover:border-accent transition-all duration-200"
+            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-500 hover:text-white bg-gray-50 rounded-lg border border-gray-200 hover:bg-accent hover:border-accent transition-all duration-200"
           >
             <FiGithub size={16} />
             View Code

@@ -40,17 +40,17 @@ export default function Navbar() {
       className={cn(
         'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
         scrolled
-          ? 'bg-primary/80 backdrop-blur-lg border-b border-slate-800/50 shadow-lg shadow-black/20'
+          ? 'bg-white/80 backdrop-blur-lg border-b border-gray-100 shadow-sm'
           : 'bg-transparent'
       )}
     >
       <nav className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         {/* Logo */}
         <a href="#home" className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-gradient-accent flex items-center justify-center text-white font-bold text-sm">
+          <div className="w-8 h-8 rounded-lg bg-gradient-accent flex items-center justify-center text-white font-bold text-sm font-display">
             SM
           </div>
-          <span className="hidden sm:block text-sm font-semibold text-slate-200">
+          <span className="hidden sm:block text-sm font-semibold text-gray-900 font-display">
             Mubasshir
           </span>
         </a>
@@ -64,8 +64,8 @@ export default function Navbar() {
               className={cn(
                 'px-4 py-2 text-sm font-medium rounded-lg transition-colors duration-200',
                 activeSection === link.id
-                  ? 'text-accent bg-accent/10'
-                  : 'text-slate-400 hover:text-white hover:bg-white/5'
+                  ? 'text-accent bg-crimson-50'
+                  : 'text-gray-500 hover:text-gray-900 hover:bg-gray-50'
               )}
             >
               {link.label}
@@ -75,7 +75,7 @@ export default function Navbar() {
 
         {/* Mobile Toggle */}
         <button
-          className="md:hidden p-2 text-slate-400 hover:text-white transition-colors"
+          className="md:hidden p-2 text-gray-500 hover:text-gray-900 transition-colors"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label="Toggle menu"
         >
@@ -86,7 +86,7 @@ export default function Navbar() {
       {/* Mobile Drawer */}
       <div
         className={cn(
-          'fixed inset-0 top-16 bg-primary/95 backdrop-blur-lg md:hidden transition-all duration-300',
+          'fixed inset-0 top-16 bg-white/95 backdrop-blur-lg md:hidden transition-all duration-300',
           mobileOpen
             ? 'opacity-100 pointer-events-auto'
             : 'opacity-0 pointer-events-none'
@@ -101,8 +101,8 @@ export default function Navbar() {
               className={cn(
                 'w-48 text-center px-4 py-3 text-lg font-medium rounded-lg transition-colors',
                 activeSection === link.id
-                  ? 'text-accent bg-accent/10'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'text-accent bg-crimson-50'
+                  : 'text-gray-500 hover:text-gray-900'
               )}
             >
               {link.label}
